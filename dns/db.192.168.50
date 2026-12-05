@@ -1,0 +1,9 @@
+$TTL 86400
+@   IN  SOA ns1.agenciaribelles.lan. admin.agenciaribelles.lan. (
+        2026120501  ; serial
+        3600        ; refresh
+        900         ; retry
+        604800      ; expire
+        3600 )      ; TTL negativo
+@       IN  NS      ns1.agenciaribelles.lan.
+10      IN  PTR     srv.agenciaribelles.lan.
