@@ -1,0 +1,23 @@
+// Redes de confianza: el propio servidor y la red interna de la agencia
+acl internos { 127.0.0.1; 192.168.50.0/24; };
+
+options {
+    directory "/var/cache/bind";
+
+    // Escucha solo en local y en la IP del servidor
+    listen-on { 127.0.0.1; 192.168.50.10; };
+    listen-on-v6 { none; };
+
+    // Cualquiera puede preguntar por nuestras zonas...
+    allow-query { any; };
+    // ...pero la recursión (resolver nombres de Internet) solo para la red interna
+    recursion yes;
+    allow-recursion { internos; };
+
+    // Transferencias de zona prohibidas
+    allow-transfer { none; };
+
+    // Para nombres externos se pregunta a DNS públicos
+    forwarders { 1.1.1.1; 8.8.8.8; };
+    dnssec-validation auto;
+};
