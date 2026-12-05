@@ -120,7 +120,8 @@ PWFILE="${TMPDIR_SCRIPT}/admin.pw"
 NEWPWFILE="${TMPDIR_SCRIPT}/cliente.pw"
 
 read -r -s -p "Contraseña del administrador LDAP (${ADMIN_DN}): " ADMIN_PW; echo
-printf '%s' "$ADMIN_PW" > "$PWFILE"
+# umask 077: los ficheros de contraseña solo los puede leer root (600)
+( umask 077; printf '%s' "$ADMIN_PW" > "$PWFILE" )
 unset ADMIN_PW
 ldapwhoami -x -H "$LDAP_URI" -D "$ADMIN_DN" -y "$PWFILE" >/dev/null 2>&1 \
     || rechazar "contraseña de administrador LDAP incorrecta"
@@ -143,7 +144,7 @@ fi
 
 # 6) Generar una contraseña aleatoria de 12 caracteres
 PASS_CLIENTE=$(tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 12)
-printf '%s' "$PASS_CLIENTE" > "$NEWPWFILE"
+( umask 077; printf '%s' "$PASS_CLIENTE" > "$NEWPWFILE" )
 
 info "Alta del cliente '$NOMBRE' (UID $NUEVO_UID, GID $GID_CLIENTES)"
 
