@@ -1,0 +1,15 @@
+[Unit]
+Description=Interfaz de red del proyecto agencia (192.168.50.10)
+After=network-pre.target
+Before=network.target named.service slapd.service proftpd.service apache2.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=-/usr/sbin/ip link add agencia type dummy
+ExecStart=/usr/sbin/ip addr replace 192.168.50.10/24 dev agencia
+ExecStart=/usr/sbin/ip link set agencia up
+ExecStop=/usr/sbin/ip link del agencia
+
+[Install]
+WantedBy=multi-user.target

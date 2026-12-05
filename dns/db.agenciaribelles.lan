@@ -1,6 +1,6 @@
 $TTL 86400
 @   IN  SOA ns1.agenciaribelles.lan. admin.agenciaribelles.lan. (
-        2026120501  ; serial
+        2026120505  ; serial
         3600        ; refresh
         900         ; retry
         604800      ; expire
@@ -11,3 +11,5 @@ srv     IN  A       192.168.50.10
 ftp     IN  CNAME   srv
 www     IN  CNAME   srv
 ; --- clientes (alta-cliente.sh) ---
+cliente1 IN  CNAME   srv
+cliente2 IN  CNAME   srv
