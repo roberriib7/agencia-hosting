@@ -1,0 +1,24 @@
+dn: ou=clientes,dc=agenciaribelles,dc=lan
+objectClass: organizationalUnit
+ou: clientes
+
+dn: ou=grupos,dc=agenciaribelles,dc=lan
+objectClass: organizationalUnit
+ou: grupos
+
+dn: ou=servicios,dc=agenciaribelles,dc=lan
+objectClass: organizationalUnit
+ou: servicios
+
+dn: cn=clientes,ou=grupos,dc=agenciaribelles,dc=lan
+objectClass: posixGroup
+cn: clientes
+gidNumber: 5000
+description: Clientes de alojamiento web
+
+dn: cn=proftpd,ou=servicios,dc=agenciaribelles,dc=lan
+objectClass: organizationalRole
+objectClass: simpleSecurityObject
+cn: proftpd
+description: Cuenta de servicio de ProFTPD (solo lectura)
+userPassword: {CRYPT}x
