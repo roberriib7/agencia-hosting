@@ -1,0 +1,12 @@
+dn: uid=prueba,ou=clientes,dc=agenciaribelles,dc=lan
+objectClass: inetOrgPerson
+objectClass: posixAccount
+uid: prueba
+cn: Cliente de prueba
+sn: prueba
+mail: prueba@agenciaribelles.lan
+uidNumber: 10001
+gidNumber: 5000
+homeDirectory: /srv/hosting/prueba
+loginShell: /usr/sbin/nologin
+userPassword: {CRYPT}x
