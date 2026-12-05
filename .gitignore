@@ -2,3 +2,4 @@
 *.pem
 *.pass
 secretos*
+*.bak
